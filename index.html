@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Liam | @businessliam</title>
+<meta name="description" content="19 y/o freshman. I show how I actually use Claude Code, mistakes and what works included.">
+<meta name="theme-color" content="#0B0B0D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liam | @businessliam">
+<meta property="og:description" content="19 y/o freshman. I show how I actually use Claude Code, mistakes and what works included.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Liam | @businessliam">
+<meta name="twitter:description" content="19 y/o freshman. I show how I actually use Claude Code, mistakes and what works included.">
+<meta property="og:url" content="https://liamssbusiness.github.io/businessliam/">
+<link rel="canonical" href="https://liamssbusiness.github.io/businessliam/">
+<meta property="og:image" content="https://liamssbusiness.github.io/businessliam/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://liamssbusiness.github.io/businessliam/og.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwQjBCMEQiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjRkY2QjNEIj5MPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --bg:#0B0B0D; --ink:#ECE8DF; --mut:#A8A398; --line:rgba(236,232,223,.16); --line2:rgba(236,232,223,.42);
+  --acc:#FF6B3D; --accline:rgba(255,107,61,.6); --accsoft:#E9B49F;
+  --serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:-apple-system,system-ui,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;background:var(--bg);color-scheme:dark;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;}
+.wrap{max-width:440px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));}
+.hero{text-align:center;padding-bottom:18px;}
+.mono{width:40px;height:40px;margin:0 auto 10px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:22px;line-height:1;}
+.mono span{transform:translateY(-1px);}
+h1{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;letter-spacing:-.01em;}
+.handle{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:6px;}
+.say{font-size:16px;line-height:1.45;margin:14px auto 8px;max-width:34ch;}
+.proof{font-size:13.5px;color:var(--mut);}
+.adv{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--mut);}
+.adv b{font-weight:500;color:var(--ink);}
+.ar{color:var(--mut);font-size:16px;flex:none;transition:transform .15s ease,color .15s ease;}
+.feat{margin-top:14px;border:1px solid var(--accline);border-radius:6px;padding:18px 18px 16px;animation:rise .6s ease-out both;}
+.lab{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--mut);}
+.feat .lab{color:var(--acc);}
+h2{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:6px;}
+.feat h2{font-size:clamp(20px,6.2vw,28px);line-height:1.1;white-space:nowrap;}
+.feat .pr{font-family:var(--serif);font-size:clamp(24px,7vw,30px);line-height:1;color:var(--acc);flex:none;}
+.sub{color:var(--mut);font-size:15px;margin-top:6px;}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:14px 20px;border-radius:4px;font-size:16px;font-weight:600;line-height:1.2;transition:background .15s ease,transform .1s ease,border-color .15s ease;}
+.btn:active{transform:scale(.985);}
+.go{background:var(--acc);color:#0B0B0D;border:1px solid var(--acc);margin-top:16px;}
+.quiet{background:transparent;color:var(--ink);border:1px solid var(--line2);font-weight:500;margin-top:18px;}
+.get{list-style:none;margin-top:18px;border-top:1px solid var(--line);}
+.get li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45;}
+.get li b{font-weight:500;color:var(--ink);}
+.fn{font-size:13px;color:var(--mut);margin-top:12px;line-height:1.5;}
+.sec{padding:34px 0 0;}
+.sec h2{font-size:24px;line-height:1.15;}
+.sec .pr{font-family:var(--serif);font-size:22px;color:var(--ink);flex:none;}
+.sec p{color:var(--mut);font-size:15px;margin-top:8px;}
+.sec + .sec{margin-top:34px;border-top:1px solid var(--line);}
+.soc{margin-top:36px;}
+.lk{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;border-top:1px solid var(--line);}
+.lk:last-of-type{border-bottom:1px solid var(--line);}
+.t1{font-family:var(--serif);font-size:20px;}
+.t2{font-size:13.5px;color:var(--mut);margin-left:10px;}
+.foot{font-size:12.5px;line-height:1.6;color:var(--mut);margin-top:32px;text-align:center;}
+.soc .lab{display:block;margin-bottom:12px;}
+@keyframes rise{from{transform:translateY(8px);}to{transform:none;}}
+@media (hover:hover){.go:hover{background:#FF8259;}.quiet:hover{border-color:var(--ink);}.adv:hover .ar,.lk:hover .ar{color:var(--ink);transform:translateX(3px);}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+@media (max-height:620px){.mono{display:none}.wrap{padding-top:20px}.say{font-size:15px;margin-top:10px}.feat .sub{display:none}}
+@media (min-width:700px){.wrap{padding-top:72px;}}
+/* web (wide screens): two columns. Left = who I am and where to follow. Right = the $98 book big, then free and 1:1 side by side. */
+@media (min-width:960px){
+.wrap{max-width:1120px;padding:84px 48px 64px;display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;column-gap:48px;}
+.hero{grid-column:1;grid-row:1;text-align:left;padding-bottom:24px;}
+.mono{display:grid;margin:0 0 20px;width:52px;height:52px;font-size:28px;}
+h1{font-size:60px;}
+.handle{margin-top:10px;}
+.say{font-size:17px;margin:18px 0 10px;max-width:none;}
+.adv{grid-column:1;grid-row:2;}
+.soc{grid-column:1;grid-row:3 / span 2;margin-top:34px;}
+.feat{grid-column:2 / span 2;grid-row:1 / span 3;align-self:start;margin-top:0;padding:38px 42px 30px;border-radius:8px;}
+.feat .lab{font-size:13px;}
+.row{margin-top:10px;}
+.feat h2{font-size:46px;}
+.feat .pr{font-size:46px;}
+.feat .sub{display:block;font-size:19px;margin-top:12px;}
+.go{min-height:64px;font-size:18px;margin-top:26px;}
+.get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;}
+.get li{border-bottom:0;padding:18px 22px 6px 0;}
+.get li + li{padding-left:22px;border-left:1px solid var(--line);}
+.feat .fn{margin-top:14px;}
+.sec{display:flex;flex-direction:column;margin-top:40px;padding:30px 0 0;border-top:1px solid var(--line);}
+.sec + .sec{margin-top:40px;}
+.sec.free{grid-column:2;grid-row:4;}
+.sec.call{grid-column:3;grid-row:4;}
+.sec .row{margin-top:0;}
+.sec h2{font-size:28px;}
+.sec .pr{font-size:26px;}
+.sec p{margin-bottom:22px;}
+.sec .btn{margin-top:auto;}
+.sec .fn{margin-bottom:0;}
+.foot{grid-column:1 / -1;grid-row:5;text-align:left;margin-top:56px;padding-top:20px;border-top:1px solid var(--line);}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="mono" aria-hidden="true"><span>L</span></div>
+    <h1>Liam</h1>
+    <div class="handle">@businessliam</div>
+    <p class="say">19 y/o freshman. I show how I actually use Claude Code, mistakes and what works included.</p>
+    <p class="proof">900,000+ views across my TikToks</p>
+  </header>
+
+  <a class="adv" href="https://advenarhq.com"><span><b>Own a local service business?</b> Advenar</span><span class="ar" aria-hidden="true">&rarr;</span></a>
+
+  <section class="feat" aria-labelledby="bsr">
+    <div class="lab">Start here</div>
+    <div class="row"><h2 id="bsr">Build Something Real</h2><span class="pr">$98</span></div>
+    <p class="sub">Claude Code from zero, then your first AI side business.</p>
+    <a class="btn go" href="https://liamsbusiness1.gumroad.com/l/build-something-real">Get Build Something Real</a>
+    <ul class="get">
+      <li><b>121-page PDF</b> and a zip of files, templates and worksheets.</li>
+      <li><b>Part 1:</b> setup, your first hour, and my real setup.</li>
+      <li><b>Part 2:</b> the steps to start your first AI side business.</li>
+    </ul>
+    <p class="fn">I'm at $0 on mine, so no income promises. 18+. No refunds, it's a digital download.</p>
+    <p class="fn">Checkout is handled by Gumroad. The PDFs come by email from Gumroad.</p>
+  </section>
+
+  <section class="sec free" aria-labelledby="free">
+    <div class="lab">Not ready to pay?</div>
+    <h2 id="free" style="margin-top:6px">Start free.</h2>
+    <p>The Claude Code cheat sheet: the questions you keep asking me, answered. It lands in your inbox, so check spam.</p>
+    <a class="btn quiet" href="https://liamsbusiness1.gumroad.com/l/claude-code-cheat-sheet">Get the free PDF</a>
+    <p class="fn">You'll be on my email list. Unsubscribe anytime.</p>
+  </section>
+
+  <section class="sec call" aria-labelledby="call">
+    <div class="row" style="margin-top:0"><h2 id="call">1:1 with me</h2><span class="pr">$198</span></div>
+    <p>One hour on video. We look at where you're at and what to do next, on your screen. 18+. $150 if you bought Build Something Real. The code is in the book and your receipt.</p>
+    <a class="btn quiet" href="https://liamsbusiness1.gumroad.com/l/walkthrough">Book the call</a>
+    <p class="fn">After you pay, reply to your receipt to pick a time.</p>
+  </section>
+
+  <nav class="soc" aria-label="Socials">
+    <span class="lab">Follow along</span>
+    <a class="lk" href="https://www.tiktok.com/@businessliam"><span><span class="t1">TikTok</span><span class="t2">@businessliam</span></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+    <a class="lk" href="https://x.com/Liams_Business"><span><span class="t1">X</span><span class="t2">@Liams_Business</span></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+    <a class="lk" href="https://advenarhq.com"><span><span class="t1">Advenar</span><span class="t2">advenarhq.com</span></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+  </nav>
+
+  <p class="foot">Not made or endorsed by Anthropic. Claude Code needs a paid Claude plan or Anthropic API credits, and you must be 18+ to use Claude. No promise of income or results.</p>
+</main>
+</body>
+</html>
